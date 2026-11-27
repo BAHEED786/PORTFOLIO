@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Shaik Baheed – Data & AI Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=IBM+Plex+Sans:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F2F5F1;--surface:#FFFFFF;--ink:#13292B;--muted:#4F6466;--line:#CBD6D2;--accent:#C8401F;--accent-ink:#FFFFFF;--teal:#0E6B63;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0F1E20;--surface:#162A2C;--ink:#E8F0ED;--muted:#9DB3B0;--line:#2A4245;--accent:#FF7A55;--accent-ink:#1A0B06;--teal:#4FD1C0}}
+:root[data-theme="dark"]{--bg:#0F1E20;--surface:#162A2C;--ink:#E8F0ED;--muted:#9DB3B0;--line:#2A4245;--accent:#FF7A55;--accent-ink:#1A0B06;--teal:#4FD1C0}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 "IBM Plex Sans",system-ui,sans-serif}
+h1,h2,h3{font-family:"Bricolage Grotesque","Helvetica Neue",Arial,sans-serif;line-height:1.1;margin:0}
+a{color:inherit}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 24px}
+nav{display:flex;gap:20px;flex-wrap:wrap;padding:20px 0;font-size:15px;color:var(--muted)}
+nav a{text-decoration:none}nav a:hover{color:var(--ink);text-decoration:underline}
+.hero{display:grid;grid-template-columns:1.2fr 1fr;gap:48px;align-items:center;padding:48px 0 72px}
+.hero h1{font-size:clamp(3rem,9vw,6.4rem);font-weight:800;letter-spacing:-.03em}
+.hero p.lead{font-size:1.2rem;max-width:34em;color:var(--muted);margin:24px 0 28px}
+.btns{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-block;padding:12px 22px;border-radius:6px;font-weight:500;text-decoration:none;border:2px solid var(--ink)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.btn:hover{transform:translateY(-1px)}
+.demo{background:var(--surface);border:2px solid var(--ink);border-radius:10px;padding:22px}
+.demo h2{font-size:1.15rem;margin-bottom:4px}
+.demo small{color:var(--muted);display:block;margin-bottom:16px;font-size:14px}
+.demo label{display:flex;justify-content:space-between;font-size:15px;margin-top:12px}
+.demo input[type=range]{width:100%;accent-color:var(--accent)}
+.meter{height:14px;background:var(--line);border-radius:7px;overflow:hidden;margin-top:18px}
+.meter i{display:block;height:100%;width:0;background:var(--accent);transition:width .25s}
+.score{font:800 2rem "Bricolage Grotesque",sans-serif;margin-top:8px}
+section{padding:64px 0;border-top:1px solid var(--line)}
+section>.wrap>h2{font-size:clamp(1.9rem,4vw,2.8rem);margin-bottom:28px}
+.about{max-width:42em;font-size:1.1rem}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+.proj{background:var(--surface);border:1px solid var(--line);border-left:6px solid var(--teal);border-radius:4px;padding:24px}
+.proj.ongoing{border-left-color:var(--accent)}
+.proj h3{font-size:1.4rem;margin-bottom:8px}
+.proj p{margin:0 0 14px;color:var(--muted)}
+.tag{display:inline-block;font-size:13px;font-weight:500;padding:2px 10px;border:1px solid var(--line);border-radius:99px;margin:0 6px 6px 0}
+.links a{margin-right:16px;font-weight:500;color:var(--teal)}
+.skills{display:grid;grid-template-columns:repeat(2,1fr);gap:28px}
+.skills h3{font-size:1.1rem;margin-bottom:10px}
+.xp{list-style:none;padding:0;margin:0;border-left:2px solid var(--line)}
+.xp li{padding:0 0 26px 24px;position:relative}
+.xp li::before{content:"";position:absolute;left:-7px;top:8px;width:12px;height:12px;border-radius:50%;background:var(--teal)}
+.xp b{font-family:"Bricolage Grotesque",sans-serif;font-size:1.2rem}
+.xp span{display:block;color:var(--muted)}
+.certs{columns:2;gap:32px;padding-left:20px;margin:0}
+.certs li{margin-bottom:8px;break-inside:avoid}
+.edu{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.edu div{background:var(--surface);border:1px solid var(--line);padding:20px;border-radius:4px}
+.edu strong{display:block;font:800 2rem "Bricolage Grotesque",sans-serif;color:var(--accent)}
+.contact a.big{font:700 clamp(1.4rem,4vw,2.4rem) "Bricolage Grotesque",sans-serif;word-break:break-all}
+footer{padding:32px 0;color:var(--muted);font-size:14px;border-top:1px solid var(--line)}
+@media (max-width:760px){.hero,.grid,.skills,.edu{grid-template-columns:1fr}.certs{columns:1}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header class="wrap">
+<nav aria-label="Sections"><a href="#about">About</a><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#experience">Internships</a><a href="#certs">Certifications</a><a href="#education">Education</a><a href="#contact">Contact</a></nav>
+<div class="hero">
+<div>
+<h1>Shaik Baheed</h1>
+<p class="lead">Computer Science student building data and AI projects, from churn prediction to full-stack booking systems. Looking for an internship in software development, data analytics, or AI/ML.</p>
+<div class="btns"><a class="btn primary" href="#projects">See my projects</a><a class="btn" href="https://www.linkedin.com/in/shaik-baheed">LinkedIn</a><a class="btn" href="https://github.com/BAHEED786">GitHub</a></div>
+</div>
+<div class="demo" aria-labelledby="dt">
+<h2 id="dt">Try a churn-risk toy</h2>
+<small>A simple illustration of the idea behind my Telecom Churn Profiler. Not the real model.</small>
+<label for="a">Monthly bill <output id="ao">₹600</output></label><input id="a" type="range" min="200" max="1500" step="50" value="600">
+<label for="b">Months with the company <output id="bo">12</output></label><input id="b" type="range" min="1" max="72" value="12">
+<label for="c">Support calls last month <output id="co">2</output></label><input id="c" type="range" min="0" max="10" value="2">
+<div class="meter" aria-hidden="true"><i id="m"></i></div>
+<div class="score" id="s" aria-live="polite"></div>
+</div>
+</div>
+</header>
+
+<main>
+<section id="about"><div class="wrap"><h2>About</h2>
+<p class="about">I’m a B.Tech student in Computer Science Engineering at ANITS, Visakhapatnam, with a strong base in Python, SQL, databases, and machine learning. I have completed three virtual internships (Infosys Springboard, IBM, SmartBridge) and earned certifications from Cisco, Deloitte, Tata, Infosys, and NPTEL. I have also taken part in the Smart India Hackathon (SIH). I like turning data into working tools that people can open and use, and I’m looking for an internship where I can keep building and learning on a real team.</p>
+</div></section>
+
+<section id="projects"><div class="wrap"><h2>Projects</h2>
+<div class="grid">
+<article class="proj"><h3>Telecom Churn Profiler</h3><p>A data-driven tool that analyzes and predicts which telecom customers are likely to leave. Hosted live.</p><span class="tag">Python</span><span class="tag">Machine Learning</span><span class="tag">Data Analysis</span><div class="links"><a href="https://baheed786.github.io/telecom-churn-profiler/">Open live site</a></div></article>
+<article class="proj"><h3>FreightHub</h3><p>An agentic AI freight logistics platform, built during the Infosys Springboard internship.</p><span class="tag">Agentic AI</span><span class="tag">Generative AI</span><span class="tag">Logistics</span><div class="links"><a href="https://github.com/SMD-Nasthaeen/infosys-repo/tree/master/agentic_freighthub">Repository</a><a href="https://infosys-repo-e6q6.vercel.app">Live demo</a></div></article>
+<article class="proj"><h3>Smart Bus Management and Ticket Booking</h3><p>A full-stack system for managing bus routes and booking tickets online.</p><span class="tag">Full-Stack</span><span class="tag">SQL</span><span class="tag">DBMS</span></article>
+<article class="proj ongoing"><h3>Academic Risk Early Warning System</h3><p>In progress. A predictive model that flags at-risk students early, using academic performance data.</p><span class="tag">Machine Learning</span><span class="tag">Predictive Modeling</span></article>
+</div></div></section>
+
+<section id="skills"><div class="wrap"><h2>Skills</h2>
+<div class="skills">
+<div><h3>Programming</h3><span class="tag">Python</span><span class="tag">C</span><span class="tag">C++</span></div>
+<div><h3>Databases</h3><span class="tag">SQL</span><span class="tag">DBMS</span></div>
+<div><h3>AI and machine learning</h3><span class="tag">Machine Learning</span><span class="tag">Deep Learning</span><span class="tag">Generative AI</span></div>
+<div><h3>Development</h3><span class="tag">Full-Stack Web Development</span></div>
+</div></div></section>
+
+<section id="experience"><div class="wrap"><h2>Internships</h2>
+<ul class="xp">
+<li><b>Infosys Springboard</b><span>Virtual internship. Built FreightHub, an agentic AI project. Certificate awarded.</span></li>
+<li><b>IBM</b><span>Virtual internship. Certificate awarded.</span></li>
+<li><b>SmartBridge</b><span>Virtual internship. Certificate awarded.</span></li>
+</ul></div></section>
+
+<section id="certs"><div class="wrap"><h2>Certifications</h2>
+<ul class="certs">
+<li>Python Programming, Cisco</li><li>Data Analytics, Deloitte</li><li>Data Visualization, Tata</li><li>Artificial Intelligence, Generative AI, Machine Learning and Deep Learning, Infosys</li><li>C++, NPTEL</li><li>The Joy of Computing using Python, NPTEL</li><li>Smart India Hackathon (SIH), participant</li>
+</ul></div></section>
+
+<section id="education"><div class="wrap"><h2>Education</h2>
+<div class="edu">
+<div><strong>8.3</strong>B.Tech, Computer Science Engineering (CGPA)<br>Anil Neerukonda Institute of Technology and Sciences</div>
+<div><strong>90%</strong>Intermediate (MPC)<br>Matrix IIT Academy</div>
+<div><strong>512/600</strong>SSC<br>Narayana High School</div>
+</div>
+<p style="margin-top:24px;color:var(--muted)">Languages: Telugu, Hindi, English, Urdu</p>
+</div></section>
+
+<section id="contact" class="contact"><div class="wrap"><h2>Contact</h2>
+<p>Open to internships in software development, data analytics, and AI/ML. Based in Vinukonda, Andhra Pradesh.</p><p class="links"><a href="https://www.linkedin.com/in/shaik-baheed">LinkedIn</a><a href="https://github.com/BAHEED786">GitHub</a></p>
+<p><a class="big" href="mailto:skbaheed22@gmail.com">skbaheed22@gmail.com</a></p>
+<p><a href="tel:+917569185833">+91 75691 85833</a></p>
+</div></section>
+</main>
+<footer><div class="wrap">© Shaik Baheed</div></footer>
+
+<script>
+(function(){
+var a=document.getElementById('a'),b=document.getElementById('b'),c=document.getElementById('c');
+function u(){
+var bill=+a.value,mo=+b.value,calls=+c.value;
+document.getElementById('ao').textContent='₹'+bill;
+document.getElementById('bo').textContent=mo;
+document.getElementById('co').textContent=calls;
+var r=15+(bill-200)/1300*25+calls*5-Math.min(mo,48)/48*25;
+r=Math.max(3,Math.min(97,Math.round(r)));
+document.getElementById('m').style.width=r+'%';
+document.getElementById('s').textContent=r+'% risk of leaving';
+}
+[a,b,c].forEach(function(e){e.addEventListener('input',u)});u();
+})();
+</script>
+</body>
+</html>
